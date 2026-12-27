@@ -1,0 +1,29 @@
+/* Public website of Avanra: the same colours and fonts as in the app */
+@font-face{font-family:"Red Hat Display";font-weight:700;font-display:swap;src:url(fonts/red-hat-display-latin-ext-700-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Red Hat Display";font-weight:700;font-display:swap;src:url(fonts/red-hat-display-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Red Hat Text";font-weight:400;font-display:swap;src:url(fonts/red-hat-text-latin-ext-400-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Red Hat Text";font-weight:400;font-display:swap;src:url(fonts/red-hat-text-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1b1b);--ink:light-dark(#404040,#dcdcdc);--soft:light-dark(#636363,#ababab);--line:light-dark(#e2e2e2,#353535);--ok:light-dark(#2e6b45,#5fc98a)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif}
+.wrap{max-width:920px;margin:auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+header{border-bottom:1px solid var(--line)}
+.home{color:inherit;display:block}
+.mark{display:block;width:116px;height:32px;fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.mark .gv{stop-color:light-dark(#2f8a57,#5fc98a)}
+nav a{display:inline-block;padding:10px 8px;color:var(--soft);text-decoration:none}
+nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--ok)}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;line-height:1.15;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(32px,6vw,48px);margin:0 0 16px}
+h2{font-size:22px;margin:36px 0 8px}
+p,ul{margin:0 0 12px}ul{padding-left:22px}li{margin-bottom:6px}
+a{color:var(--ok)}
+.hero{display:grid;grid-template-columns:1fr 290px;gap:48px;align-items:center;padding-top:48px;padding-bottom:24px}
+.hero img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.text{max-width:700px;padding-top:40px;padding-bottom:24px}
+.soft{color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 32px;color:var(--soft);font-size:15px}
+:focus-visible{outline:3px solid var(--soft);outline-offset:2px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:32px;gap:32px}.hero img{max-width:290px;margin:auto}}
