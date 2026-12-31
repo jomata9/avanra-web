@@ -1,7 +1,7 @@
-// Shows one language. It is kept in the address after #, so nothing is stored in the browser. Without JavaScript all languages are visible.
+// Shows one language. It is the last two letters of the address after # (#sk, #guide-sk = the guide in Slovak), so nothing is stored in the browser. Without JavaScript all languages are visible.
 const LANGS = ['sk', 'hu', 'en'];
 function show() {
-  const asked = location.hash.slice(1), own = (navigator.languages || []).map(x => x.slice(0, 2)).find(x => LANGS.includes(x));
+  const asked = location.hash.slice(-2), own = (navigator.languages || []).map(x => x.slice(0, 2)).find(x => LANGS.includes(x));
   const now = LANGS.includes(asked) ? asked : own || 'en';
   document.documentElement.lang = now;
   document.querySelectorAll('[data-l]').forEach(x => { x.hidden = x.dataset.l !== now; });
