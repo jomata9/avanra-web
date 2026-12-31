@@ -11,3 +11,5 @@ function show() {
 document.addEventListener('click', e => { const a = e.target.closest('a[data-page]'); if (a) a.hash = document.documentElement.lang; });
 addEventListener('hashchange', show);
 show();
+// An opened part of the guide starts at the top of the screen, also when a longer one above it has just closed
+document.addEventListener('toggle', e => { if (e.target.matches('.guide details') && e.target.open) e.target.scrollIntoView({ block: 'start' }); }, true);
